@@ -1,0 +1,20 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: github
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/github:0.4.1
+  env:
+    - name: GITHUB_PERSONAL_ACCESS_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: GITHUB_TOKEN
+  resources:
+    limits:
+      cpu: "500m"
+      memory: "256Mi"
+    requests:
+      cpu: "100m"
+      memory: "128Mi"

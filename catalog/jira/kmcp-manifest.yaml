@@ -1,0 +1,17 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: jira
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/jira:1.0.0
+  env:
+    - name: JIRA_URL
+      value: {{ jiraUrl }}
+    - name: JIRA_API_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: JIRA_API_TOKEN
+    - name: JIRA_USER_EMAIL
+      value: {{ jiraUserEmail }}

@@ -1,0 +1,46 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: google-maps
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: Google Maps MCP
+  description: >
+    Access Google Maps services including search, places, geocoding, and distance matrix.
+    Enables location-aware intelligence for agents.
+  category: location
+  runtimePosture: local-only
+  tags: [maps, location, search, places, geocoding]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/google-maps
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; standard location services tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Google Maps API Key. Outbound access to maps.googleapis.com is required.
+    credentialHandling: injected-secret
+    networkAccess: [maps.googleapis.com]
+
+  tools:
+    count: 5
+    names: [maps_search, maps_geocode, maps_reverse_geocode, maps_place_details, maps_distance_matrix]
+
+  configuration:
+    requiredSecrets:
+      - name: GOOGLE_MAPS_API_KEY
+        description: API key for Google Maps Platform.
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

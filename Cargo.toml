@@ -1,0 +1,28 @@
+# File: kaicatalog/Cargo.toml
+# Purpose: Declares the kaicatalog package metadata and dependencies for the Rust implementation.
+# Product/business importance: Provides the curated registry service for MCP servers in the Kaigents ecosystem.
+#
+# Copyright (c) 2026 John K Johansen
+# License: MIT (see LICENSE)
+
+[package]
+name = "kaicatalog"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.7", features = ["macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+unreql = "0.2.1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tower-http = { version = "0.5", features = ["fs", "trace", "cors"] }
+dotenvy = "0.15"
+futures-util = "0.3"
+walkdir = "2"
+async-trait = "0.1"
+jsonschema = "0.18"

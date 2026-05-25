@@ -1,0 +1,33 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: sqlite
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: SQLite
+  description: >
+    Query and manage SQLite databases.
+  category: database
+  runtimePosture: local-only
+  tags: [sqlite, database, sql]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/sqlite
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Local file access required.
+    credentialHandling: none
+    networkAccess: []
+  tools:
+    count: 2
+    names: [sqlite_query, sqlite_list_tables]
+  configuration:
+    requiredConfig:
+      - name: SQLITE_DB_PATH
+        description: Path to the SQLite database file.

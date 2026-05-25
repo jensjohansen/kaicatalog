@@ -1,0 +1,10 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: prometheus
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/prometheus:1.0.0
+  env:
+    - name: PROMETHEUS_URL
+      value: {{ prometheusUrl }}

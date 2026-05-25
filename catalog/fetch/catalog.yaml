@@ -1,0 +1,44 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: fetch
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Fetch Server
+  description: >
+    A tool to fetch and convert web content to clean markdown.
+    Enables agents to read and analyze web pages.
+  category: web
+  runtimePosture: local-only
+  tags: [fetch, scrape, markdown, web]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/fetch
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; standard web retrieval tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Standard fetch utility. Requires outbound network access.
+    credentialHandling: none
+    networkAccess: ["*"]
+
+  tools:
+    count: 1
+    names: [fetch]
+
+  configuration:
+    requiredSecrets: []
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

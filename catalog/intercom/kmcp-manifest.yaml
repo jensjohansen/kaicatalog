@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: intercom
+  namespace: {{ namespace }}
+spec:
+  image: mcp/intercom:latest
+  env:
+    - name: INTERCOM_ACCESS_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: INTERCOM_ACCESS_TOKEN

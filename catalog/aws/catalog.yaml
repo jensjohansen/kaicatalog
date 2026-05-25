@@ -1,0 +1,51 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: aws
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP AWS Server
+  description: >
+    A tool to manage AWS resources (EC2, S3, Lambda, etc.).
+    Enables agents to orchestrate and monitor cloud infrastructure in Amazon Web Services.
+  category: infrastructure
+  runtimePosture: local-only
+  tags: [aws, amazon, cloud, infrastructure, devops]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/aws
+    upstreamVersion: "1.0.0"
+    license: Apache-2.0
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      Apache-2.0 license; essential cloud management tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires AWS Access Key ID, Secret Access Key, and Region.
+      Outbound access to AWS service endpoints is required.
+    credentialHandling: injected-secret
+    networkAccess: ["*.amazonaws.com"]
+
+  tools:
+    count: 4
+    names: [aws_list_s3_buckets, aws_get_ec2_instances, aws_invoke_lambda, aws_describe_rds_clusters]
+
+  configuration:
+    requiredSecrets:
+      - name: AWS_ACCESS_KEY_ID
+        description: AWS Access Key ID.
+      - name: AWS_SECRET_ACCESS_KEY
+        description: AWS Secret Access Key.
+    requiredConfig:
+      - name: AWS_REGION
+        description: AWS Region (e.g., us-east-1).
+    optionalSecrets: []
+    optionalConfig: []

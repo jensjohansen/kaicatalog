@@ -1,0 +1,39 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: snowflake
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Snowflake
+  description: >
+    Query and manage data in Snowflake data warehouses.
+  category: database
+  runtimePosture: cloud-dependent
+  tags: [snowflake, database, data-warehouse, sql]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/snowflake
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Snowflake credentials.
+    credentialHandling: injected-secret
+    networkAccess: ["*.snowflakecomputing.com"]
+  tools:
+    count: 2
+    names: [snowflake_list_tables, snowflake_query]
+  configuration:
+    requiredSecrets:
+      - name: SNOWFLAKE_ACCOUNT
+        description: Snowflake account identifier.
+      - name: SNOWFLAKE_USER
+        description: Snowflake username.
+      - name: SNOWFLAKE_PASSWORD
+        description: Snowflake password.
+      - name: SNOWFLAKE_WAREHOUSE
+        description: Snowflake warehouse.

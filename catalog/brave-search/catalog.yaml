@@ -1,0 +1,38 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: brave-search
+  version: "0.1.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Brave Search
+  description: >
+    Web search via Brave Search API. Provides structured search results and 
+    contextual snippets optimized for LLM consumption.
+  category: research
+  tags: [search, web, research, brave]
+  runtimePosture: cloud-dependent
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/brave-search
+    upstreamVersion: "0.1.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license; standard web research tool.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires a Brave Search API Key; outbound calls restricted to Brave API endpoints.
+    credentialHandling: injected-secret
+    networkAccess: [api.search.brave.com]
+  tools:
+    count: 2
+    names: [brave_web_search, brave_local_search]
+  configuration:
+    requiredSecrets:
+      - name: BRAVE_API_KEY
+        description: API Key from Brave Search API dashboard.
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

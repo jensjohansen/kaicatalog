@@ -1,0 +1,33 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: gmail
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Gmail
+  description: >
+    Read, draft, and send emails via Gmail.
+  category: productivity
+  runtimePosture: cloud-dependent
+  tags: [gmail, google, email, productivity]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/gmail
+    upstreamVersion: "1.0.0"
+    license: Apache-2.0
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: Apache-2.0 license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Google OAuth credentials.
+    credentialHandling: injected-secret
+    networkAccess: ["gmail.googleapis.com"]
+  tools:
+    count: 2
+    names: [gmail_list_messages, gmail_send_message]
+  configuration:
+    requiredSecrets:
+      - name: GMAIL_ACCESS_TOKEN
+        description: Google OAuth Access Token.

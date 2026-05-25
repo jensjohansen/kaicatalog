@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: google-calendar
+  namespace: {{ namespace }}
+spec:
+  image: mcp/google-calendar:latest
+  env:
+    - name: GOOGLE_CALENDAR_ACCESS_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: GOOGLE_CALENDAR_ACCESS_TOKEN

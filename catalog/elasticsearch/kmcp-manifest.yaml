@@ -1,0 +1,15 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: elasticsearch
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/elasticsearch:1.0.0
+  env:
+    - name: ELASTICSEARCH_URL
+      value: {{ elasticsearchUrl }}
+    - name: ELASTICSEARCH_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: ELASTICSEARCH_API_KEY

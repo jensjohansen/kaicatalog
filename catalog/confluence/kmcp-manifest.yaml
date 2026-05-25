@@ -1,0 +1,23 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: confluence
+  namespace: {{ namespace }}
+spec:
+  image: mcp/confluence:latest
+  env:
+    - name: CONFLUENCE_HOST
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: CONFLUENCE_HOST
+    - name: CONFLUENCE_EMAIL
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: CONFLUENCE_EMAIL
+    - name: CONFLUENCE_API_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: CONFLUENCE_API_TOKEN

@@ -1,0 +1,44 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: sequentialthinking
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: Sequential Thinking MCP
+  description: >
+    A tool for structured, step-by-step reasoning and problem solving.
+    Allows agents to break down complex tasks into manageable thoughts.
+  category: reasoning
+  runtimePosture: local-only
+  tags: [thinking, reasoning, logic, steps]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; high-value reasoning utility.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Pure logic tool. No outbound network or filesystem access required.
+    credentialHandling: none
+    networkAccess: []
+
+  tools:
+    count: 1
+    names: [sequentialthinking]
+
+  configuration:
+    requiredSecrets: []
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

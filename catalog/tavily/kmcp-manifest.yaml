@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: tavily
+  namespace: {{ namespace }}
+spec:
+  image: mcp/tavily:latest
+  env:
+    - name: TAVILY_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: TAVILY_API_KEY

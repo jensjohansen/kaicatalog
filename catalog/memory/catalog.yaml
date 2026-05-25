@@ -1,0 +1,47 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: memory
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Memory Server
+  description: >
+    A knowledge graph-based persistent memory system for AI agents.
+    Provides persistent semantic memory for entities, relations, and observations.
+  category: data
+  runtimePosture: local-only
+  tags: [memory, knowledge-graph, persistence, state]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/memory
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; essential for stateful agent workflows.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Standard MCP memory server. Requires local filesystem access for SQLite storage.
+    credentialHandling: none
+    networkAccess: []
+
+  tools:
+    count: 5
+    names: [create_entities, create_relations, add_observations, search_nodes, open_nodes]
+
+  configuration:
+    requiredSecrets: []
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig:
+      - name: MEMORY_PATH
+        description: Path to the SQLite database for memory storage.
+        default: "~/.kaigents/memory.db"

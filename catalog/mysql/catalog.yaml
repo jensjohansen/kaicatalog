@@ -1,0 +1,34 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: mysql
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: MCP MySQL Server
+  description: >
+    Enables AI agents to query and manage MySQL/MariaDB databases.
+    Includes schema discovery and SQL execution capabilities.
+  category: database
+  runtimePosture: local-only
+  tags: [mysql, mariadb, sql, database]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/mysql
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires database connection URL.
+    credentialHandling: injected-secret
+    networkAccess: []
+  tools:
+    count: 2
+    names: [mysql_list_tables, mysql_query]
+  configuration:
+    requiredSecrets:
+      - name: MYSQL_URL
+        description: MySQL connection string.

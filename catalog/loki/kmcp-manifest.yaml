@@ -1,0 +1,10 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: loki
+  namespace: {{ namespace }}
+spec:
+  image: mcp/loki:latest
+  env:
+    - name: LOKI_URL
+      value: {{ lokiUrl }}

@@ -1,0 +1,46 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: cloudflare
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Cloudflare Server
+  description: >
+    A tool to manage Cloudflare DNS, Workers, and KV storage.
+    Enables agents to orchestrate edge computing and network security.
+  category: infrastructure
+  runtimePosture: local-only
+  tags: [cloudflare, dns, workers, kv, infrastructure, edge]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/cloudflare
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; high-value network and edge management tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Cloudflare API Token. Outbound access to api.cloudflare.com is required.
+    credentialHandling: injected-secret
+    networkAccess: [api.cloudflare.com]
+
+  tools:
+    count: 4
+    names: [cloudflare_list_zones, cloudflare_get_dns_records, cloudflare_list_workers, cloudflare_kv_get]
+
+  configuration:
+    requiredSecrets:
+      - name: CLOUDFLARE_API_TOKEN
+        description: API Token for Cloudflare.
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

@@ -1,0 +1,49 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: gitlab
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP GitLab Server
+  description: >
+    A tool to interact with GitLab projects, merge requests, and issues.
+    Enables agents to manage source code and CI/CD pipelines in GitLab.
+  category: scm
+  runtimePosture: local-only
+  tags: [gitlab, git, scm, devops, ci-cd]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/gitlab
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; standard SCM management tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires GitLab Personal Access Token. Outbound access to GitLab instance API is required.
+    credentialHandling: injected-secret
+    networkAccess: [gitlab.com]
+
+  tools:
+    count: 4
+    names: [gitlab_list_projects, gitlab_get_file_content, gitlab_create_merge_request, gitlab_list_issues]
+
+  configuration:
+    requiredSecrets:
+      - name: GITLAB_PERSONAL_ACCESS_TOKEN
+        description: GitLab Personal Access Token.
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig:
+      - name: GITLAB_API_URL
+        description: URL of the GitLab API.
+        default: https://gitlab.com/api/v4

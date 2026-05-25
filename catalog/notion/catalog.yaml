@@ -1,0 +1,46 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: notion
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Notion Server
+  description: >
+    A tool to interact with Notion pages, databases, and users.
+    Enables agents to access and manage the corporate knowledge base.
+  category: knowledge
+  runtimePosture: local-only
+  tags: [notion, knowledge, documentation, databases]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/notion
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; high-value knowledge management tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Notion API Key. Outbound access to api.notion.com is required.
+    credentialHandling: injected-secret
+    networkAccess: [api.notion.com]
+
+  tools:
+    count: 4
+    names: [notion_list_databases, notion_query_database, notion_create_page, notion_retrieve_page]
+
+  configuration:
+    requiredSecrets:
+      - name: NOTION_API_KEY
+        description: Internal Integration Token for Notion.
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

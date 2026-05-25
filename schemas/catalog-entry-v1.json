@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "McpCatalogEntry",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "type": "string", "enum": ["kaicatalog/v1"] },
+    "kind": { "type": "string", "enum": ["McpCatalogEntry"] },
+    "metadata": {
+      "type": "object",
+      "required": ["name", "version", "catalogVersion"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "catalogVersion": { "type": "string" }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": ["displayName", "description", "category", "upstream", "kaigentsPosture", "security", "runtimePosture"],
+      "properties": {
+        "displayName": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "runtimePosture": { "type": "string", "enum": ["local-only", "cloud-dependent"] },
+        "upstream": {
+          "type": "object",
+          "required": ["repository", "upstreamVersion", "license"],
+          "properties": {
+            "repository": { "type": "string" },
+            "upstreamVersion": { "type": "string" },
+            "license": { "type": "string" }
+          }
+        },
+        "kaigentsPosture": {
+          "type": "object",
+          "required": ["classification"],
+          "properties": {
+            "classification": { "type": "string", "enum": ["redistribute", "integrate-only", "excluded"] },
+            "classificationReason": { "type": "string" }
+          }
+        },
+        "security": {
+          "type": "object",
+          "required": ["reviewStatus"],
+          "properties": {
+            "reviewStatus": { "type": "string", "enum": ["reviewed", "pending", "flagged"] },
+            "reviewDate": { "type": "string" },
+            "reviewNotes": { "type": "string" },
+            "credentialHandling": { "type": "string" },
+            "networkAccess": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    }
+  }
+}

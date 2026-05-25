@@ -1,0 +1,18 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: trello
+  namespace: {{ namespace }}
+spec:
+  image: mcp/trello:latest
+  env:
+    - name: TRELLO_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: TRELLO_API_KEY
+    - name: TRELLO_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: TRELLO_TOKEN

@@ -1,0 +1,49 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: gcp
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP GCP Server
+  description: >
+    A tool to manage GCP resources (Compute Engine, Cloud Storage, GKE).
+    Enables agents to orchestrate and monitor cloud infrastructure in Google Cloud Platform.
+  category: infrastructure
+  runtimePosture: local-only
+  tags: [gcp, google, cloud, infrastructure, devops]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/gcp
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; essential cloud management tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires GCP service account key JSON file and Project ID.
+      Outbound access to Google Cloud APIs is required.
+    credentialHandling: injected-secret
+    networkAccess: ["*.googleapis.com"]
+
+  tools:
+    count: 3
+    names: [gcp_list_instances, gcp_get_storage_buckets, gcp_list_gke_clusters]
+
+  configuration:
+    requiredSecrets:
+      - name: GOOGLE_APPLICATION_CREDENTIALS
+        description: Path to the GCP service account key JSON file.
+    requiredConfig:
+      - name: GCP_PROJECT_ID
+        description: GCP Project ID.
+    optionalSecrets: []
+    optionalConfig: []

@@ -1,0 +1,48 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: elasticsearch
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Elasticsearch Server
+  description: >
+    A tool to query and manage Elasticsearch indices and documents.
+    Enables agents to perform high-performance search and analytics.
+  category: search
+  runtimePosture: local-only
+  tags: [elasticsearch, search, analytics, documents]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/elasticsearch
+    upstreamVersion: "1.0.0"
+    license: Apache-2.0
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      Apache-2.0 license; standard search and analytics tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Elasticsearch URL and optional API Key. Outbound access to Elasticsearch cluster is required.
+    credentialHandling: injected-secret
+    networkAccess: ["*"]
+
+  tools:
+    count: 4
+    names: [elasticsearch_search, elasticsearch_get_document, elasticsearch_list_indices, elasticsearch_index_document]
+
+  configuration:
+    requiredConfig:
+      - name: ELASTICSEARCH_URL
+        description: URL of the Elasticsearch cluster.
+    optionalSecrets:
+      - name: ELASTICSEARCH_API_KEY
+        description: API key for authentication.
+    requiredSecrets: []
+    optionalConfig: []

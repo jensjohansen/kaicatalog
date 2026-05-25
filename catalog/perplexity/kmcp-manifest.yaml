@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: perplexity
+  namespace: {{ namespace }}
+spec:
+  image: mcp/perplexity:latest
+  env:
+    - name: PERPLEXITY_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: PERPLEXITY_API_KEY

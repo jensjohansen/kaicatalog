@@ -1,0 +1,33 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: asana
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Asana
+  description: >
+    Manage tasks, projects, and workspaces in Asana.
+  category: productivity
+  runtimePosture: cloud-dependent
+  tags: [asana, productivity, management, tasks]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/asana
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Asana Personal Access Token.
+    credentialHandling: injected-secret
+    networkAccess: ["app.asana.com"]
+  tools:
+    count: 2
+    names: [asana_list_tasks, asana_create_task]
+  configuration:
+    requiredSecrets:
+      - name: ASANA_PAT
+        description: Asana Personal Access Token.

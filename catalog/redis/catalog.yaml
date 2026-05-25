@@ -1,0 +1,46 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: redis
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Redis Server
+  description: >
+    A tool to interact with Redis for caching and messaging.
+    Enables agents to manage high-performance key-value data.
+  category: database
+  runtimePosture: local-only
+  tags: [redis, cache, database, key-value]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/redis
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; standard caching and messaging tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Redis connection URL. Outbound access to Redis instance is required.
+    credentialHandling: injected-secret
+    networkAccess: ["*"]
+
+  tools:
+    count: 4
+    names: [redis_get, redis_set, redis_delete, redis_list_keys]
+
+  configuration:
+    requiredSecrets:
+      - name: REDIS_URL
+        description: Connection URL for Redis.
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

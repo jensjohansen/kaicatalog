@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: cloudflare
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/cloudflare:1.0.0
+  env:
+    - name: CLOUDFLARE_API_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: CLOUDFLARE_API_TOKEN

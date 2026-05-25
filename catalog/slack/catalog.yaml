@@ -1,0 +1,38 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: slack
+  version: "0.5.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Slack
+  description: >
+    Post messages, read channels, and manage threads in Slack. Allows agents to 
+    communicate with human team members and other agents.
+  category: productivity
+  tags: [collaboration, messaging, chat, slack]
+  runtimePosture: cloud-dependent
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/slack
+    upstreamVersion: "0.5.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license; essential for human-in-the-loop workflows.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires a Slack Bot Token; ensure scope is restricted to required channels.
+    credentialHandling: injected-secret
+    networkAccess: [slack.com]
+  tools:
+    count: 3
+    names: [post_message, get_channel_history, list_channels]
+  configuration:
+    requiredSecrets:
+      - name: SLACK_BOT_TOKEN
+        description: Slack Bot User OAuth Token (xoxb-...).
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

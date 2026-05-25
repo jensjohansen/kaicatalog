@@ -1,0 +1,33 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: tavily
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Tavily
+  description: >
+    AI-optimized search results from Tavily.
+  category: search
+  runtimePosture: cloud-dependent
+  tags: [search, ai, tavily]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/tavily
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Tavily API Key.
+    credentialHandling: injected-secret
+    networkAccess: ["api.tavily.com"]
+  tools:
+    count: 1
+    names: [tavily_search]
+  configuration:
+    requiredSecrets:
+      - name: TAVILY_API_KEY
+        description: Tavily API Key.

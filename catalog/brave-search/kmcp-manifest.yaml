@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: brave-search
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/brave-search:1.0.0
+  env:
+    - name: BRAVE_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: BRAVE_API_KEY

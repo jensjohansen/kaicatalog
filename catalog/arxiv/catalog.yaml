@@ -1,0 +1,31 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: arxiv
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: arXiv
+  description: >
+    Search and retrieve academic papers from arXiv.
+  category: research
+  runtimePosture: cloud-dependent
+  tags: [arxiv, research, academic, papers]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/arxiv
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Public API access.
+    credentialHandling: none
+    networkAccess: ["export.arxiv.org"]
+  tools:
+    count: 2
+    names: [arxiv_search, arxiv_get_metadata]
+  configuration:
+    requiredSecrets: []

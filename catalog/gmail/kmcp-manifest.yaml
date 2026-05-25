@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: gmail
+  namespace: {{ namespace }}
+spec:
+  image: mcp/gmail:latest
+  env:
+    - name: GMAIL_ACCESS_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: GMAIL_ACCESS_TOKEN

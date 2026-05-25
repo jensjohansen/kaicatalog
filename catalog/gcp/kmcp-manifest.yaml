@@ -1,0 +1,23 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: gcp
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/gcp:1.0.0
+  env:
+    - name: GOOGLE_APPLICATION_CREDENTIALS
+      value: "/secrets/gcp-key.json"
+    - name: GCP_PROJECT_ID
+      value: {{ gcpProjectId }}
+  volumeMounts:
+    - name: gcp-secret
+      mountPath: /secrets
+      readOnly: true
+  volumes:
+    - name: gcp-secret
+      secret:
+        secretName: {{ secretName }}
+        items:
+          - key: gcp-key.json
+            path: gcp-key.json

@@ -1,0 +1,15 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: gitlab
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/gitlab:1.0.0
+  env:
+    - name: GITLAB_PERSONAL_ACCESS_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: GITLAB_PERSONAL_ACCESS_TOKEN
+    - name: GITLAB_API_URL
+      value: {{ gitlabApiUrl }}

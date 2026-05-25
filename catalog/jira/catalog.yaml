@@ -1,0 +1,50 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: jira
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Jira Server
+  description: >
+    A tool to interact with Atlassian Jira issues and projects.
+    Enables agents to manage enterprise project tracking and issues.
+  category: management
+  runtimePosture: local-only
+  tags: [jira, atlassian, issues, projects, management]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/jira
+    upstreamVersion: "1.0.0"
+    license: Apache-2.0
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      Apache-2.0 license; standard enterprise tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Jira API Token and user email. Outbound access to Jira instance is required.
+    credentialHandling: injected-secret
+    networkAccess: ["*.atlassian.net"]
+
+  tools:
+    count: 4
+    names: [jira_search_issues, jira_create_issue, jira_add_comment, jira_get_issue_details]
+
+  configuration:
+    requiredSecrets:
+      - name: JIRA_API_TOKEN
+        description: Jira API Token for authentication.
+    requiredConfig:
+      - name: JIRA_URL
+        description: Base URL of your Jira instance.
+      - name: JIRA_USER_EMAIL
+        description: Email address associated with the API token.
+    optionalSecrets: []
+    optionalConfig: []

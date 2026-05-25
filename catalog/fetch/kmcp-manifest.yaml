@@ -1,0 +1,7 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: fetch
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/fetch:1.0.0

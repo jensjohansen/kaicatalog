@@ -1,0 +1,35 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: salesforce
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Salesforce
+  description: >
+    Access and manage Salesforce CRM data.
+  category: communication
+  runtimePosture: cloud-dependent
+  tags: [salesforce, crm, sales, communication]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/salesforce
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Salesforce Instance URL and Access Token.
+    credentialHandling: injected-secret
+    networkAccess: ["*.salesforce.com"]
+  tools:
+    count: 2
+    names: [salesforce_query, salesforce_search]
+  configuration:
+    requiredSecrets:
+      - name: SALESFORCE_INSTANCE_URL
+        description: Salesforce instance URL.
+      - name: SALESFORCE_ACCESS_TOKEN
+        description: Salesforce access token.

@@ -1,0 +1,16 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: filesystem
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/filesystem:1.0.0
+  args:
+    - {{ mountPath }}
+  volumeMounts:
+    - name: data
+      mountPath: {{ mountPath }}
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: {{ pvcName }}

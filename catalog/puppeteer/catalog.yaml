@@ -1,0 +1,45 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: puppeteer
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Puppeteer Server
+  description: >
+    A tool for browser automation and web scraping using Puppeteer.
+    Enables agents to interact with JS-heavy websites and take screenshots.
+  category: web
+  runtimePosture: local-only
+  tags: [puppeteer, browser, automation, scrape, screenshots]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; standard browser automation tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Chromium installation (included in standard container image).
+      Requires outbound network access.
+    credentialHandling: none
+    networkAccess: ["*"]
+
+  tools:
+    count: 5
+    names: [puppeteer_navigate, puppeteer_screenshot, puppeteer_click, puppeteer_fill, puppeteer_evaluate]
+
+  configuration:
+    requiredSecrets: []
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

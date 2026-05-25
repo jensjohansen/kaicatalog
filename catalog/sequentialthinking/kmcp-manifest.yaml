@@ -1,0 +1,7 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: sequentialthinking
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/sequentialthinking:1.0.0

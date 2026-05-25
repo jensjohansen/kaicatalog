@@ -1,0 +1,37 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: confluence
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Confluence
+  description: >
+    Read and manage documentation in Atlassian Confluence.
+  category: productivity
+  runtimePosture: cloud-dependent
+  tags: [confluence, atlassian, documentation, wiki]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/confluence
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Atlassian API Token.
+    credentialHandling: injected-secret
+    networkAccess: ["*.atlassian.net"]
+  tools:
+    count: 2
+    names: [confluence_list_spaces, confluence_get_page]
+  configuration:
+    requiredSecrets:
+      - name: CONFLUENCE_HOST
+        description: Confluence instance URL.
+      - name: CONFLUENCE_EMAIL
+        description: Atlassian account email.
+      - name: CONFLUENCE_API_TOKEN
+        description: Atlassian API Token.

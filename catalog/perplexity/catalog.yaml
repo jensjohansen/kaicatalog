@@ -1,0 +1,33 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: perplexity
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Perplexity Search
+  description: >
+    Web research and knowledge retrieval via the Perplexity AI API.
+  category: search
+  runtimePosture: cloud-dependent
+  tags: [search, ai, perplexity, research]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/perplexity
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires API Key.
+    credentialHandling: injected-secret
+    networkAccess: ["api.perplexity.ai"]
+  tools:
+    count: 1
+    names: [perplexity_search]
+  configuration:
+    requiredSecrets:
+      - name: PERPLEXITY_API_KEY
+        description: Perplexity API Key.

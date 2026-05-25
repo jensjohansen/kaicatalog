@@ -1,0 +1,50 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: zendesk
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Zendesk Server
+  description: >
+    A tool to manage Zendesk tickets and user support requests.
+    Automates customer support operations for agents.
+  category: support
+  runtimePosture: local-only
+  tags: [zendesk, support, tickets, customer-service]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/zendesk
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; high-value support automation tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Zendesk API Token and user email. Outbound access to Zendesk subdomain is required.
+    credentialHandling: injected-secret
+    networkAccess: ["*.zendesk.com"]
+
+  tools:
+    count: 4
+    names: [zendesk_list_tickets, zendesk_get_ticket_details, zendesk_update_ticket, zendesk_search_users]
+
+  configuration:
+    requiredSecrets:
+      - name: ZENDESK_API_TOKEN
+        description: Zendesk API Token.
+    requiredConfig:
+      - name: ZENDESK_SUBDOMAIN
+        description: Your Zendesk subdomain.
+      - name: ZENDESK_EMAIL
+        description: Email for the API token.
+    optionalSecrets: []
+    optionalConfig: []

@@ -1,0 +1,38 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: postgres
+  version: "0.2.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: PostgreSQL
+  description: >
+    Query and manage PostgreSQL databases. Allows agents to execute SQL queries,
+    inspect schemas, and perform data analysis.
+  category: developer
+  tags: [database, sql, postgres, analysis]
+  runtimePosture: local-only
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/postgres
+    upstreamVersion: "0.2.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license; standard database tool.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires a connection string with restricted user permissions; do not use superuser.
+    credentialHandling: injected-secret
+    networkAccess: [internal-postgres.svc.cluster.local]
+  tools:
+    count: 3
+    names: [query, list_tables, describe_table]
+  configuration:
+    requiredSecrets:
+      - name: POSTGRES_URL
+        description: Full PostgreSQL connection string (postgresql://user:pass@host:port/db).
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

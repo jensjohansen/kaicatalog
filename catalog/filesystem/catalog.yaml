@@ -1,0 +1,38 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: filesystem
+  version: "0.1.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Filesystem
+  description: >
+    Read and write local or mounted filesystem. Allows agents to manage local files,
+    logs, and configuration within a sandboxed directory.
+  category: developer
+  tags: [files, storage, local]
+  runtimePosture: local-only
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem
+    upstreamVersion: "0.1.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license; standard tool for agent workflows.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires hostPath or PVC mount; ensure restricted UID/GID and NoRoot.
+    credentialHandling: none
+    networkAccess: []
+  tools:
+    count: 5
+    names: [read_file, write_file, list_directory, move_file, search_files]
+  configuration:
+    requiredSecrets: []
+    optionalSecrets: []
+    requiredConfig:
+      - name: ALLOWED_DIRECTORIES
+        description: Comma-separated list of absolute paths the agent is allowed to access.
+    optionalConfig: []

@@ -1,0 +1,36 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: qdrant
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Qdrant
+  description: >
+    Vector store search and management for AI agent memory.
+  category: database
+  runtimePosture: local-only
+  tags: [qdrant, vector-database, memory, search]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/qdrant
+    upstreamVersion: "1.0.0"
+    license: Apache-2.0
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: Apache-2.0 license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Qdrant connection URL.
+    credentialHandling: injected-secret
+    networkAccess: []
+  tools:
+    count: 2
+    names: [qdrant_search, qdrant_upsert]
+  configuration:
+    requiredConfig:
+      - name: QDRANT_URL
+        description: Qdrant instance URL.
+    optionalSecrets:
+      - name: QDRANT_API_KEY
+        description: Qdrant API Key.

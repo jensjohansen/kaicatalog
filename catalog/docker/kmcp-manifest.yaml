@@ -1,0 +1,14 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: docker
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/docker:1.0.0
+  volumeMounts:
+    - name: docker-socket
+      mountPath: /var/run/docker.sock
+  volumes:
+    - name: docker-socket
+      hostPath:
+        path: /var/run/docker.sock

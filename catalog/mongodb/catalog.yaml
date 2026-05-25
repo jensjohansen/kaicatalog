@@ -1,0 +1,46 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: mongodb
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP MongoDB Server
+  description: >
+    A tool to query and manage MongoDB collections and documents.
+    Enables agents to interact with document-based data persistence.
+  category: database
+  runtimePosture: local-only
+  tags: [mongodb, database, nosql, documents]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/mongodb
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; standard NoSQL database tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires MongoDB connection string. Outbound access to MongoDB instance is required.
+    credentialHandling: injected-secret
+    networkAccess: ["*"]
+
+  tools:
+    count: 4
+    names: [mongodb_list_collections, mongodb_find_documents, mongodb_insert_document, mongodb_update_document]
+
+  configuration:
+    requiredSecrets:
+      - name: MONGODB_URI
+        description: Connection string for MongoDB.
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

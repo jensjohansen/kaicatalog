@@ -1,0 +1,17 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: zendesk
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/zendesk:1.0.0
+  env:
+    - name: ZENDESK_SUBDOMAIN
+      value: {{ zendeskSubdomain }}
+    - name: ZENDESK_API_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: ZENDESK_API_TOKEN
+    - name: ZENDESK_EMAIL
+      value: {{ zendeskEmail }}

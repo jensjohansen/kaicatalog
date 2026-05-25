@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: notion
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/notion:1.0.0
+  env:
+    - name: NOTION_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: NOTION_API_KEY

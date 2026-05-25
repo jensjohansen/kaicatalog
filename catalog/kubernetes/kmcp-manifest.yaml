@@ -1,0 +1,7 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: kubernetes
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/kubernetes:1.0.0

@@ -1,0 +1,33 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: loki
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Loki
+  description: >
+    Query and retrieve logs from Grafana Loki.
+  category: observability
+  runtimePosture: local-only
+  tags: [loki, grafana, logging, observability]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/loki
+    upstreamVersion: "1.0.0"
+    license: Apache-2.0
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: Apache-2.0 license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Loki URL.
+    credentialHandling: none
+    networkAccess: []
+  tools:
+    count: 1
+    names: [loki_query]
+  configuration:
+    requiredConfig:
+      - name: LOKI_URL
+        description: Loki instance URL.

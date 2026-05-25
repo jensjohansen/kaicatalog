@@ -1,0 +1,35 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: trello
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Trello
+  description: >
+    Manage boards, lists, and cards in Trello.
+  category: productivity
+  runtimePosture: cloud-dependent
+  tags: [trello, productivity, management, tasks]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/trello
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Trello API Key and Token.
+    credentialHandling: injected-secret
+    networkAccess: ["api.trello.com"]
+  tools:
+    count: 2
+    names: [trello_list_boards, trello_create_card]
+  configuration:
+    requiredSecrets:
+      - name: TRELLO_API_KEY
+        description: Trello API Key.
+      - name: TRELLO_TOKEN
+        description: Trello API Token.

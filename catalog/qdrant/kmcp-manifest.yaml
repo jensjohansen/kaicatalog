@@ -1,0 +1,16 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: qdrant
+  namespace: {{ namespace }}
+spec:
+  image: mcp/qdrant:latest
+  env:
+    - name: QDRANT_URL
+      value: {{ qdrantUrl }}
+    - name: QDRANT_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: QDRANT_API_KEY
+          optional: true

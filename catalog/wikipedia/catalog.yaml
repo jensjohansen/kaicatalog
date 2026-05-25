@@ -1,0 +1,31 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: wikipedia
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Wikipedia
+  description: >
+    Search and read articles from Wikipedia.
+  category: research
+  runtimePosture: cloud-dependent
+  tags: [wikipedia, research, knowledge]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/wikipedia
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Public API access.
+    credentialHandling: none
+    networkAccess: ["*.wikipedia.org"]
+  tools:
+    count: 2
+    names: [wikipedia_search, wikipedia_get_page]
+  configuration:
+    requiredSecrets: []

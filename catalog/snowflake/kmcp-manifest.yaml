@@ -1,0 +1,28 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: snowflake
+  namespace: {{ namespace }}
+spec:
+  image: mcp/snowflake:latest
+  env:
+    - name: SNOWFLAKE_ACCOUNT
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: SNOWFLAKE_ACCOUNT
+    - name: SNOWFLAKE_USER
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: SNOWFLAKE_USER
+    - name: SNOWFLAKE_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: SNOWFLAKE_PASSWORD
+    - name: SNOWFLAKE_WAREHOUSE
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: SNOWFLAKE_WAREHOUSE

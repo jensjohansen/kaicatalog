@@ -1,0 +1,25 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: azure
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/azure:1.0.0
+  env:
+    - name: AZURE_CLIENT_ID
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: AZURE_CLIENT_ID
+    - name: AZURE_CLIENT_SECRET
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: AZURE_CLIENT_SECRET
+    - name: AZURE_TENANT_ID
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: AZURE_TENANT_ID
+    - name: AZURE_SUBSCRIPTION_ID
+      value: {{ azureSubscriptionId }}

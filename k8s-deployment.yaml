@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kaicatalog
+  namespace: kaicatalog
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kaicatalog
+  template:
+    metadata:
+      labels:
+        app: kaicatalog
+    spec:
+      containers:
+      - name: kaicatalog
+        image: harbor.ai-agents.private/kaigents/kaicatalog:latest
+        ports:
+        - containerPort: 8080
+        env:
+        - name: RETHINKDB_HOST
+          value: "rethinkdb.datastore.svc.cluster.local"
+        - name: RETHINKDB_PORT
+          value: "28015"
+        - name: DATABASE_NAME
+          value: "kaicatalog"
+        - name: RUST_LOG
+          value: "info"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kaicatalog
+  namespace: kaicatalog
+spec:
+  selector:
+    app: kaicatalog
+  ports:
+  - port: 80
+    targetPort: 8080

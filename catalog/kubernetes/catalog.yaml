@@ -1,0 +1,44 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: kubernetes
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Kubernetes Server
+  description: >
+    A tool to manage Kubernetes resources (Pods, Deployments, Services).
+    Enables agents to orchestrate complex deployments and monitor cluster health.
+  category: infrastructure
+  runtimePosture: local-only
+  tags: [kubernetes, k8s, infrastructure, devops, orchestration]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/kubernetes
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; standard infrastructure management tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires in-cluster ServiceAccount with appropriate RBAC permissions.
+    credentialHandling: none
+    networkAccess: []
+
+  tools:
+    count: 4
+    names: [k8s_list_pods, k8s_get_pod_logs, k8s_apply_manifest, k8s_delete_resource]
+
+  configuration:
+    requiredSecrets: []
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

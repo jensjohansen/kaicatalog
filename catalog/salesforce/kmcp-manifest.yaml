@@ -1,0 +1,18 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: salesforce
+  namespace: {{ namespace }}
+spec:
+  image: mcp/salesforce:latest
+  env:
+    - name: SALESFORCE_INSTANCE_URL
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: SALESFORCE_INSTANCE_URL
+    - name: SALESFORCE_ACCESS_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: SALESFORCE_ACCESS_TOKEN

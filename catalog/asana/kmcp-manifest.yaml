@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: asana
+  namespace: {{ namespace }}
+spec:
+  image: mcp/asana:latest
+  env:
+    - name: ASANA_PAT
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: ASANA_PAT

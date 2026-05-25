@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: google-maps
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/google-maps:1.0.0
+  env:
+    - name: GOOGLE_MAPS_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: GOOGLE_MAPS_API_KEY

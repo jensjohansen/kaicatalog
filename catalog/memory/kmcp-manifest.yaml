@@ -1,0 +1,17 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: memory
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/memory:1.0.0
+  env:
+    - name: MEMORY_PATH
+      value: "/data/memory.db"
+  volumeMounts:
+    - name: data
+      mountPath: /data
+  volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: {{ pvcName }}

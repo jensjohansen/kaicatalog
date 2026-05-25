@@ -1,0 +1,38 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: prometheus
+  version: "0.3.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Prometheus
+  description: >
+    Query Prometheus metrics. Allows agents to monitor system health, application
+    performance, and custom metrics for decision making.
+  category: operations
+  tags: [monitoring, metrics, prometheus, observability]
+  runtimePosture: local-only
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/prometheus
+    upstreamVersion: "0.3.0"
+    license: Apache-2.0
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: Apache-2.0 license; standard observability tool.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires internal access to Prometheus server; no outbound internet access required.
+    credentialHandling: none
+    networkAccess: [prometheus.monitoring.svc.cluster.local]
+  tools:
+    count: 2
+    names: [query, query_range]
+  configuration:
+    requiredSecrets: []
+    optionalSecrets: []
+    requiredConfig:
+      - name: PROMETHEUS_URL
+        description: Base URL of the Prometheus server.
+    optionalConfig: []

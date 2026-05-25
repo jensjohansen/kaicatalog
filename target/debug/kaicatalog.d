@@ -1,0 +1,1 @@
+/home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/target/debug/kaicatalog: /home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/src/db/mod.rs /home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/src/main.rs /home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/src/models/mod.rs

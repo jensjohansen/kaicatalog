@@ -1,0 +1,33 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: intercom
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Intercom
+  description: >
+    Manage customer conversations and data in Intercom.
+  category: communication
+  runtimePosture: cloud-dependent
+  tags: [intercom, communication, support, customer]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/intercom
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Intercom Access Token.
+    credentialHandling: injected-secret
+    networkAccess: ["api.intercom.io"]
+  tools:
+    count: 2
+    names: [intercom_list_conversations, intercom_get_user]
+  configuration:
+    requiredSecrets:
+      - name: INTERCOM_ACCESS_TOKEN
+        description: Intercom Access Token.

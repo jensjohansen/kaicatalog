@@ -1,0 +1,14 @@
+/home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/target/debug/deps/serde-edfd36037e6f9750.d: /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/target/debug/build/serde-6aeb262f7e7c722f/out/private.rs
+
+/home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/target/debug/deps/libserde-edfd36037e6f9750.rlib: /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/target/debug/build/serde-6aeb262f7e7c722f/out/private.rs
+
+/home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/target/debug/deps/libserde-edfd36037e6f9750.rmeta: /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/target/debug/build/serde-6aeb262f7e7c722f/out/private.rs
+
+/home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs:
+/home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs:
+/home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs:
+/home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs:
+/home/johnk/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs:
+/home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/target/debug/build/serde-6aeb262f7e7c722f/out/private.rs:
+
+# env-dep:OUT_DIR=/home/johnk/.zenflow/worktrees/part-time-engineer/kaicatalog/target/debug/build/serde-6aeb262f7e7c722f/out

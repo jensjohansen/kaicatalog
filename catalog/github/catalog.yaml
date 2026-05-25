@@ -1,0 +1,43 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: github
+  version: "0.4.1"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: GitHub
+  description: >
+    Read and write GitHub repositories: issues, pull requests, file contents,
+    and code search. Requires a GitHub personal access token or GitHub App credentials.
+  category: developer
+  tags: [git, code, issues, prs, repositories]
+  runtimePosture: cloud-dependent
+  upstream:
+    repository: https://github.com/github/github-mcp-server
+    upstreamVersion: "0.4.1"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; no redistribution restrictions; no telemetry; no vendor lock-in.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      No credential storage beyond the injected secret; no outbound calls except
+      to api.github.com; sandboxed network policy recommended.
+    credentialHandling: injected-secret
+    networkAccess: [api.github.com]
+  tools:
+    count: 4
+    names: [create_issue, list_prs, get_file, search_code]
+  configuration:
+    requiredSecrets:
+      - name: GITHUB_TOKEN
+        description: GitHub personal access token or GitHub App token.
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig:
+      - name: GITHUB_API_URL
+        description: Override for GitHub Enterprise Server URL.
+        default: https://api.github.com

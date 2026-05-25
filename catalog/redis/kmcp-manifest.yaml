@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: redis
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/redis:1.0.0
+  env:
+    - name: REDIS_URL
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: REDIS_URL

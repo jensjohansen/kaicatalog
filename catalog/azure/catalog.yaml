@@ -1,0 +1,53 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: azure
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Azure Server
+  description: >
+    A tool to manage Azure resources (VMs, Storage, Functions).
+    Enables agents to orchestrate and monitor cloud infrastructure in Microsoft Azure.
+  category: infrastructure
+  runtimePosture: local-only
+  tags: [azure, microsoft, cloud, infrastructure, devops]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/azure
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; essential cloud management tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Azure Subscription ID, Tenant ID, Client ID, and Client Secret.
+      Outbound access to Azure management endpoints is required.
+    credentialHandling: injected-secret
+    networkAccess: ["management.azure.com"]
+
+  tools:
+    count: 3
+    names: [azure_list_resource_groups, azure_get_vm_status, azure_list_storage_accounts]
+
+  configuration:
+    requiredSecrets:
+      - name: AZURE_CLIENT_SECRET
+        description: Azure Client Secret.
+    requiredConfig:
+      - name: AZURE_SUBSCRIPTION_ID
+        description: Azure Subscription ID.
+      - name: AZURE_TENANT_ID
+        description: Azure Tenant ID.
+      - name: AZURE_CLIENT_ID
+        description: Azure Client ID.
+    optionalSecrets: []
+    optionalConfig: []

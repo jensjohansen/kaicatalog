@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: serpapi
+  namespace: {{ namespace }}
+spec:
+  image: mcp/serpapi:latest
+  env:
+    - name: SERPAPI_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: SERPAPI_API_KEY

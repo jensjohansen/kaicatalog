@@ -1,0 +1,10 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: sqlite
+  namespace: {{ namespace }}
+spec:
+  image: mcp/sqlite:latest
+  env:
+    - name: SQLITE_DB_PATH
+      value: {{ sqliteDbPath }}

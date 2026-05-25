@@ -1,0 +1,31 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: shell
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Shell
+  description: >
+    Execute shell commands in a sandboxed environment.
+  category: developer
+  runtimePosture: local-only
+  tags: [shell, bash, developer, automation]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/shell
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Sandboxed execution recommended.
+    credentialHandling: none
+    networkAccess: []
+  tools:
+    count: 1
+    names: [execute_command]
+  configuration:
+    requiredSecrets: []

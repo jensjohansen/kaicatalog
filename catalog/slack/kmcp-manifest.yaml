@@ -1,0 +1,18 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: slack
+  namespace: {{ namespace }}
+spec:
+  image: harbor.ai-agents.private/mcp/slack:1.0.0
+  env:
+    - name: SLACK_BOT_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: SLACK_BOT_TOKEN
+    - name: SLACK_APP_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: SLACK_APP_TOKEN

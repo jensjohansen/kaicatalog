@@ -1,0 +1,31 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: pubmed
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: PubMed Research
+  description: >
+    Access to biomedical and life sciences literature from PubMed.
+  category: research
+  runtimePosture: cloud-dependent
+  tags: [research, medical, biomedical, pubmed]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/pubmed
+    upstreamVersion: "1.0.0"
+    license: MIT
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: MIT license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Public API access.
+    credentialHandling: none
+    networkAccess: ["eutils.ncbi.nlm.nih.gov"]
+  tools:
+    count: 2
+    names: [pubmed_search, pubmed_get_abstract]
+  configuration:
+    requiredSecrets: []

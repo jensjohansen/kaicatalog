@@ -1,0 +1,46 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: linear
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Linear Server
+  description: >
+    A tool to manage Linear issues, projects, and cycles.
+    Integrates task and project management for engineering teams into agent workflows.
+  category: management
+  runtimePosture: local-only
+  tags: [linear, issues, projects, engineering, management]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/linear
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; essential for modern engineering workflows.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires Linear API Key. Outbound access to api.linear.app is required.
+    credentialHandling: injected-secret
+    networkAccess: [api.linear.app]
+
+  tools:
+    count: 4
+    names: [linear_create_issue, linear_list_issues, linear_update_issue, linear_search_issues]
+
+  configuration:
+    requiredSecrets:
+      - name: LINEAR_API_KEY
+        description: API key for Linear.
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

@@ -1,0 +1,13 @@
+apiVersion: core.kaigents.io/v1alpha1
+kind: MCPServer
+metadata:
+  name: mysql
+  namespace: {{ namespace }}
+spec:
+  image: mcp/mysql:latest
+  env:
+    - name: MYSQL_URL
+      valueFrom:
+        secretKeyRef:
+          name: {{ secretName }}
+          key: MYSQL_URL

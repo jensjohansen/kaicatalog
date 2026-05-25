@@ -1,0 +1,44 @@
+
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: docker
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+
+spec:
+  displayName: MCP Docker Server
+  description: >
+    A tool to manage Docker containers, images, and volumes.
+    Allows agents to orchestrate containerized applications.
+  category: infrastructure
+  runtimePosture: local-only
+  tags: [docker, containers, infrastructure, devops]
+
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/docker
+    upstreamVersion: "1.0.0"
+    license: MIT
+
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: >
+      MIT license; standard infrastructure management tool.
+
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: >
+      Requires access to docker.sock. Use with extreme caution and sandboxing.
+    credentialHandling: none
+    networkAccess: []
+
+  tools:
+    count: 5
+    names: [docker_list_containers, docker_start_container, docker_stop_container, docker_container_logs, docker_list_images]
+
+  configuration:
+    requiredSecrets: []
+    optionalSecrets: []
+    requiredConfig: []
+    optionalConfig: []

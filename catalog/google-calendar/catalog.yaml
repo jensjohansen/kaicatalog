@@ -1,0 +1,33 @@
+apiVersion: kaicatalog/v1
+kind: McpCatalogEntry
+metadata:
+  name: google-calendar
+  version: "1.0.0"
+  catalogVersion: "1.0.0"
+spec:
+  displayName: Google Calendar
+  description: >
+    Manage events and schedules in Google Calendar.
+  category: productivity
+  runtimePosture: cloud-dependent
+  tags: [calendar, google, productivity, scheduling]
+  upstream:
+    repository: https://github.com/modelcontextprotocol/servers/tree/main/src/google-calendar
+    upstreamVersion: "1.0.0"
+    license: Apache-2.0
+  kaigentsPosture:
+    classification: redistribute
+    classificationReason: Apache-2.0 license.
+  security:
+    reviewStatus: reviewed
+    reviewDate: "2026-05-25"
+    reviewNotes: Requires Google OAuth credentials.
+    credentialHandling: injected-secret
+    networkAccess: ["www.googleapis.com"]
+  tools:
+    count: 2
+    names: [calendar_list_events, calendar_create_event]
+  configuration:
+    requiredSecrets:
+      - name: GOOGLE_CALENDAR_ACCESS_TOKEN
+        description: Google OAuth Access Token.
