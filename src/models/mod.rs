@@ -141,3 +141,60 @@ impl McpCatalogEntry {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_security_scan_privileged() {
+        let entry = McpCatalogEntry {
+            id: Some("test".to_string()),
+            api_version: "v1".to_string(),
+            kind: "McpCatalogEntry".to_string(),
+            metadata: Metadata {
+                name: "test".to_string(),
+                version: "1.0.0".to_string(),
+                catalog_version: "1.0.0".to_string(),
+            },
+            spec: Spec {
+                display_name: "Test".to_string(),
+                description: "Test".to_string(),
+                category: "test".to_string(),
+                tags: None,
+                runtime_posture: "local-only".to_string(),
+                upstream: Upstream {
+                    repository: "test".to_string(),
+                    upstream_version: "1.0.0".to_string(),
+                    license: "MIT".to_string(),
+                },
+                kaigents_posture: KaigentsPosture {
+                    classification: "redistribute".to_string(),
+                    classification_reason: None,
+                },
+                security: Security {
+                    review_status: "reviewed".to_string(),
+                    review_date: None,
+                    review_notes: None,
+                    credential_handling: Some("none".to_string()),
+                    network_access: None,
+                },
+                tools: Tools {
+                    count: 1,
+                    names: vec!["test".to_string()],
+                },
+                configuration: Configuration {
+                    required_secrets: vec![],
+                    optional_secrets: vec![],
+                    required_config: vec![],
+                    optional_config: vec![],
+                },
+            },
+            manifest: Some("privileged: true".to_string()),
+        };
+
+        let result = entry.scan_security();
+        assert!(!result.passed);
+        assert!(result.issues.contains(&"Privileged container detected in manifest".to_string()));
+    }
+}
